@@ -1,0 +1,29 @@
+name: Story Spoil API tests
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore packages
+        run: dotnet restore StorySpoilTests.sln
+
+      - name: Build solution
+        run: dotnet build StorySpoilTests.sln --configuration Release --no-restore
+
+      - name: Run API tests
+        run: dotnet test StorySpoilTests.sln --configuration Release --no-build --verbosity normal
