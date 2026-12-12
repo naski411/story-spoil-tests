@@ -21,7 +21,6 @@ solution, and runs all tests after every push to `main`.
 
 ## Submission
 
-Before submission, publish this folder as a public GitHub repository and replace
-the placeholder in `repository-url.txt` with its final URL. Confirm that the
-latest Actions run succeeds, then create the submission archive without `bin`
-or `obj` folders.
+The public repository is available at
+`https://github.com/naski411/story-spoil-tests`. The archive includes the same
+URL in `repository-url.txt` and excludes the `bin` and `obj` folders.
